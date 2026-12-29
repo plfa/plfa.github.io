@@ -1,57 +1,42 @@
-@mixin code-font {
+// A reader's page colours can differ from the system colour scheme.
+// Use the book's JuliaMono faces for highlighting on any page background.
+pre.Agda,
+pre.Spec {
     font-family: 'JuliaMono';
     font-size: .85em;
-}
-@mixin code-container {
-    padding: .4em .4em;
-    background: #e8f2fb;
-    border: 1px solid #c9e1f6;
-    border-radius: 3px;
+    padding: .4em;
+
+    a {
+        color: inherit;
+        text-decoration: none;
+    }
+
+    .Keyword,
+    .Module,
+    .Datatype,
+    .PrimitiveType,
+    .Record {
+        font-weight: bold;
+    }
+
+    .Comment,
+    .String {
+        font-style: italic;
+    }
+
+    a[href]:hover,
+    a[href]:focus,
+    .UnsolvedMeta,
+    .UnsolvedConstraint,
+    .TerminationProblem,
+    .IncompletePattern,
+    .Error,
+    .TypeChecks {
+        text-decoration: underline;
+    }
 }
 
-/* Agda. */
-pre.Agda {
-    @include code-font;
-    @include code-container;
-}
-
+// Distinguish specifications without drawing a box around the code.
 pre.Spec {
-    @include code-font;
-    @include code-container;
-    border-style: dashed !important;
-    color: #B22222;
+    border-left: 1px dashed;
 }
-
-/* Aspects. */
-.Comment       { color: #B22222 }
-.Keyword       { color: #CD6600 }
-.String        { color: #B22222 }
-.Number        { color: #A020F0 }
-.Symbol        { color: #404040 }
-.PrimitiveType { color: #0000CD }
-// .Operator      {}
-
-/* NameKinds. */
-.Bound                  { color: black   }
-.InductiveConstructor   { color: #008B00 }
-.CoinductiveConstructor { color: #8B7500 }
-.Datatype               { color: #0000CD }
-.Field                  { color: #EE1289 }
-.Function               { color: #0000CD }
-.Module                 { color: #A020F0 }
-.Postulate              { color: #0000CD }
-.Primitive              { color: #0000CD }
-.Record                 { color: #0000CD }
-
-/* OtherAspects. */
-// .DottedPattern      {}
-.UnsolvedMeta       { color: black; background: yellow         }
-.UnsolvedConstraint { color: black; background: yellow         }
-.TerminationProblem { color: black; background: #FFA07A        }
-.IncompletePattern  { color: black; background: #F5DEB3        }
-.Error              { color: red;   text-decoration: underline }
-.TypeChecks         { color: black; background: #ADD8E6        }
-
-/* Standard attributes. */
-.Agda a { text-decoration: none }
-.Agda a[href]:hover { background-color: #B4EEB4 }
